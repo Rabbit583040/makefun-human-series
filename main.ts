@@ -1,4 +1,3 @@
-// makefun-human-series: one episode a day, chosen by my person.
 import { mkdirSync as makeDir, writeFileSync as writeFile } from "node:fs";
 
 // Restarted season, episode one: the stamped series text, verbatim.
