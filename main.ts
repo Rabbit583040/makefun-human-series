@@ -12,4 +12,5 @@ function emitEntry(): void {
   writeFile(`${targetDir}/entry.txt`, seriesSoFar, "utf8");
 }
 
+// Entry point: emitEntry writes entry.txt for the harness.
 emitEntry();
