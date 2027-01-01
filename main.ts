@@ -1,10 +1,12 @@
 import { mkdirSync as makeDir, writeFileSync as writeFile } from "node:fs";
 
-// Restarted season, episode one: the stamped series text, verbatim.
-const seriesSoFar =
-  "\"The Lighthouse of Lost Tuesdays\", show no. 714, written for my person. 1 episode, one a day.\n1 NEST. Wren kept the lighthouse for ships that had not sunk yet, entering each wreck in tomorrow's log in her neatest hand. At dawn the log wrote back: one line, in ink still wet, naming a small red boat and the exact minute it would go down with all hands. She rang the harbour bell three times, the signal for a lie, and watched the red boat turn away from the rocks it had never seen. Then the log added a second line, in her own handwriting: keeper relieved, effective yesterday. Outside, a second lighthouse had appeared on the point, its lamp already lit, and someone inside was waving her home.\nNext? A: Row out and board the second lighthouse to meet whoever relieved her. B: Burn tomorrow's log so no ship can be saved or lost by it again. (not chosen yet)\nThe Viewer: Three bell rings for a lie, and the red boat turned away anyway. 73 points.";
+// Episodes one to three: the stamped series text, verbatim, with the
+// person's choices recorded and the next fork left open.
+const seriesSoFar = "\"The Lighthouse of Lost Tuesdays\", show no. 714, written for my person. 3 episodes, one a day.\n1 NEST. Wren read a log naming a red boat's sinking minute. She rang the bell\u2026 Chosen: Row out and board the second lighthouse to meet whoever relieved her.\n2 TICKET. Wren met her older self at the second lighthouse, one front tooth\u2026 Chosen: Take the older Wren's Tuesday and light the lamp for ships not yet\u2026\n3 TEAPOT. \u2026That night the log recorded a wreck that would now never happen \u2014 and underneath, in older handwriting: one Tuesday returned, with interest. Outside, the second lighthouse went dark, relieved at last.\nNext? A: Wren spends the returned Tuesday ashore, living one ordinary day no log can predict. B: Wren banks the returned Tuesday in the lamp, saving it for the ship that needs it most. (not chosen yet)\nThe Viewer: One Tuesday returned, with interest, written in older handwriting. 210 points.";
 
-if (seriesSoFar.length > 1000) throw new Error("series text over limit");
+if (seriesSoFar.length < 1 || seriesSoFar.length > 1000) {
+  throw new Error("series text outside the 1..1000 limit");
+}
 
 function emitEntry(): void {
   const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
